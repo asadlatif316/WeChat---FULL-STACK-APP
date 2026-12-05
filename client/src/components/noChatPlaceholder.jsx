@@ -1,10 +1,8 @@
-import KnotBrand from './KnotBrand';
+import Knotty from './Knotty';
 const NoChatPlaceholder = () => {
   return (
-    <div className='bg-card rounded-2xl border flex flex-col justify-center items-center h-full text-center p-6 gap-5'>
-      <div className='bg-accent w-20 h-20 rounded-full flex items-center justify-center'>
-        <KnotBrand compact />
-      </div>
+    <div className='bg-card rounded-2xl border flex flex-col justify-center items-center h-full text-center p-6 gap-3'>
+      <Knotty floating className='w-56 max-w-full' />
       <div>
         <h3 className='font-semibold text-xl text-foreground mb-2'>
           Conversations, connected.

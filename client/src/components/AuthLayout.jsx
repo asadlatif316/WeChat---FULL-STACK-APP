@@ -1,5 +1,5 @@
 import KnotBrand from './KnotBrand';
-import mark from '@/assets/knot-mark.svg';
+import Knotty from './Knotty';
 
 export default function AuthLayout({ children, title, subtitle }) {
   return (
@@ -20,9 +20,7 @@ export default function AuthLayout({ children, title, subtitle }) {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,#472580_0%,transparent_50%),radial-gradient(ellipse_at_20%_90%,#16455d_0%,transparent_45%)]" />
           <div className="relative flex items-center justify-between text-xs text-muted-foreground"><span>KNOT / MESSAGING</span><span className="text-[var(--brand-lavender)]">01 — CONNECT</span></div>
           <div className="relative flex flex-col items-center gap-7 text-center">
-            <div className="relative flex size-44 items-center justify-center rounded-[2.5rem] border border-[#8b5cf6]/40 bg-[#18142f] shadow-[0_0_80px_#8b5cf640]">
-              <img src={mark} alt="" className="size-28" />
-            </div>
+            <Knotty floating className="w-56 h-48" />
             <div className="space-y-3">
               <div className="mx-auto w-fit -rotate-3 rounded-2xl rounded-bl-sm border border-border bg-secondary px-5 py-3 text-sm shadow-lg">Hey! Good to see you here.</div>
               <div className="mx-auto w-fit rotate-2 rounded-2xl rounded-br-sm bg-primary px-5 py-3 text-sm text-primary-foreground shadow-lg">Every connection starts somewhere.</div>
