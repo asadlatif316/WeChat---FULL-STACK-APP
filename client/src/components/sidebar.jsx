@@ -61,7 +61,7 @@ const AppSidebar = () => {
                 />
               ) : (
                 <AvatarFallback>
-                  {user.name.charAt(0).toUpperCase()}
+                  {user?.name?.charAt(0).toUpperCase()}
                 </AvatarFallback>
               )}
             </Avatar>
