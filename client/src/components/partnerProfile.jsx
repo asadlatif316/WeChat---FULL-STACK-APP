@@ -66,12 +66,12 @@ const PartnerProfile = () => {
         )}
 
         <h3 className='text-2xl'>{person.name}</h3>
-        <p className='text-gray-600'>{person.email}</p>
+        <p className='text-muted-foreground'>{person.email}</p>
         {person.about && (
           <Item>
             <ItemContent className='min-w-0'>
-              <ItemTitle className='text-base text-gray-600'>About</ItemTitle>
-              <ItemDescription className='text-base truncate text-black'>
+              <ItemTitle className='text-base text-muted-foreground'>About</ItemTitle>
+              <ItemDescription className='text-base break-words text-foreground'>
                 {person.about}
               </ItemDescription>
             </ItemContent>
