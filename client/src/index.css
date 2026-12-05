@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -12,8 +13,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: Montserrat, sans-serif;
+    --font-heading: "Sora", "Inter Variable", sans-serif;
+    --font-sans: "Manrope", "Inter Variable", sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -116,7 +117,7 @@
     --sidebar-border: #36324C;
     --sidebar-ring: #C9B6FF;
     --destructive-foreground: oklch(1.0000 0 0);
-    --font-sans: Montserrat, sans-serif;
+    --font-sans: "Manrope", "Inter Variable", sans-serif;
     --font-serif: Merriweather, serif;
     --font-mono: Source Code Pro, monospace;
     --shadow-color: oklch(0 0 0);
@@ -174,7 +175,7 @@
     --sidebar-ring: #C9B6FF;
     --destructive-foreground: oklch(0.9423 0.0097 72.6595);
     --radius: 0.5rem;
-    --font-sans: Montserrat, sans-serif;
+    --font-sans: "Manrope", "Inter Variable", sans-serif;
     --font-serif: Merriweather, serif;
     --font-mono: Source Code Pro, monospace;
     --shadow-color: oklch(0 0 0);
@@ -209,3 +210,10 @@
 }
 :root { color-scheme: dark; --brand-lavender: #C9B6FF; --brand-aqua: #3DE7FF; }
 @layer components { .authBg { background-image: radial-gradient(ellipse at 85% 10%, #392566 0%, transparent 46%), radial-gradient(ellipse at 5% 95%, #203653 0%, transparent 42%); background-color: var(--background); } }
+
+/* Knot typography: display headings and readable conversation text. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); letter-spacing: -0.025em; }
+  body { font-family: var(--font-sans); line-height: 1.5; }
+  button, input, textarea, select { font-family: inherit; }
+}
