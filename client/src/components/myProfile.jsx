@@ -34,7 +34,7 @@ const myProfile = () => {
                   {user.about}
                 </BubbleContent>
               </Bubble>
-              <div className='absolute z-10 -bottom-2 left-1/2 -translate-x-6 w-5 h-5 bg-white rounded-full'></div>
+              <div className='absolute z-10 -bottom-2 left-1/2 -translate-x-6 w-5 h-5 bg-card rounded-full'></div>
             </div>
           )}
 
@@ -70,7 +70,7 @@ const myProfile = () => {
               className={` ${
                 item.id === 'logout'
                   ? 'hover:bg-destructive/20'
-                  : 'hover:bg-white'
+                  : 'hover:bg-accent'
               } transition-all duration-300 mb-2  cursor-pointer`}
               onClick={item?.onClick}
             >
