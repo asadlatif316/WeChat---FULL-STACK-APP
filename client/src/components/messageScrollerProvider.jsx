@@ -66,9 +66,9 @@ const Scroller = ({ messages, receiver }) => {
                             'max-w-[85%] md:max-w-[75%] px-3 py-2.5 rounded-2xl overflow-hidden text-sm',
                             msg.image && !msg.content && 'p-0',
                           )}
-                          variant={isMe ? 'default' : 'outline'}
+                          variant={isMe ? 'default' : 'secondary'}
                         >
-                          <BubbleContent>
+                          <BubbleContent className='rounded-2xl'>
                             {msg.image && (
                               <img
                                 src={msg.image}
