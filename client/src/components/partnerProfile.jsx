@@ -27,7 +27,7 @@ const PartnerProfile = () => {
     : selectedUser;
   if (!person) return;
   return (
-    <div className='flex-1 lg:flex-none lg:w-96 shrink-0 overflow-y-auto border-l h-full items-center pl-4'>
+    <div className='flex-1 min-w-0 lg:flex-none lg:w-80 shrink-0 overflow-y-auto bg-card h-full items-center p-4 md:rounded-xl md:border'>
       <Item>
         <ItemMedia
           onClick={() => setShowProfile(false)}
