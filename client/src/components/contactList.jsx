@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import UserLoadingSkeleton from './userLoadingSkeleton';
 import { Avatar, AvatarFallback, AvatarBadge, AvatarImage } from './ui';
 import { useAuthStore } from '@/store/useAuthStore';
-const ContactList = () => {
+const ContactList = ({ query = '' }) => {
   const { onlineUsers } = useAuthStore();
   const {
     allContacts,
@@ -22,11 +22,11 @@ const ContactList = () => {
 
   return (
     <>
-      {allContacts.map((contact) => {
+      {allContacts.filter(contact => contact.name?.toLowerCase().includes(query.trim().toLowerCase())).map((contact) => {
         return (
           <div
             key={contact._id}
-            className={`flex items-center ${selectedUser?._id === contact._id && 'bg-white border-r-4'} cursor-pointer rounded-lg p-4 space-x-3 border-primary hover:bg-white transition-colors duration-300`}
+            className={`flex items-center ${selectedUser?._id === contact._id && 'bg-accent'} cursor-pointer rounded-xl p-3 space-x-3 hover:bg-accent/50 transition-colors duration-300`}
             onClick={() => {
               const found = chats.find((chat) =>
                 chat.participants.some((c) => c._id === contact._id),
@@ -60,7 +60,7 @@ const ContactList = () => {
                 {contact.name}
               </h4>
               {contact.about && (
-                <p className='text-gray-500 text-sm line-clamp-1'>
+                <p className='text-muted-foreground text-sm line-clamp-1'>
                   {contact.about}
                 </p>
               )}
