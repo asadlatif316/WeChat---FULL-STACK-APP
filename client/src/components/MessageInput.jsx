@@ -3,6 +3,7 @@ import { Button, Input } from './ui';
 import { IoIosAddCircle } from 'react-icons/io';
 import { IoSend } from 'react-icons/io5';
 import { useState, useRef } from 'react';
+import toast from 'react-hot-toast';
 import { useAuthStore } from '@/store/useAuthStore';
 import { IoMdClose } from 'react-icons/io';
 
@@ -67,7 +68,7 @@ const MessageInput = () => {
   };
 
   return (
-    <div className=' mt-4'>
+    <div className='shrink-0 border-t bg-card px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:mt-3 md:p-0 md:border-0'>
       {imagePreview && (
         <div className='relative w-20 h-20 mb-2'>
           <img
@@ -84,13 +85,13 @@ const MessageInput = () => {
       )}
       <form onSubmit={handleSendMessage} className='relative'>
         <Input
-          className='pl-10 pr-18 py-7'
+          className='pl-11 pr-16 h-12 rounded-full text-base'
           placeholder='Type message'
           value={text}
           onChange={handleChange}
         />
         <IoIosAddCircle
-          className='absolute top-4.5 left-2 w-6 h-6 text-gray-500 cursor-pointer'
+          className='absolute top-3 left-3 w-6 h-6 text-muted-foreground cursor-pointer'
           onClick={() => fileInputRef.current.click()}
         />
         <Input
@@ -102,9 +103,9 @@ const MessageInput = () => {
         />
         <Button
           disabled={!text.trim() && !imagePreview}
-          className='absolute top-2.5 right-4 flex justify-center items-center shadow-2xl h-10 w-10'
+          className='absolute top-1 right-1 flex justify-center items-center rounded-full h-10 w-10'
         >
-          <IoSend className='w-6 h-6 text-white' />
+          <IoSend className='w-6 h-6 text-primary-foreground' />
         </Button>
       </form>
     </div>
