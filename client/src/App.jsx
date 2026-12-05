@@ -2,14 +2,19 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { Home, Login, Register } from './pages';
 import { useAuthStore } from './store/useAuthStore';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { PageLoader } from './components';
 function App() {
   const { checkAuth, user, isCheckingAuth } = useAuthStore();
+  const [showStartup, setShowStartup] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowStartup(false), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650);
+    return () => window.clearTimeout(timer);
+  }, []);
   useEffect(() => {
     checkAuth()
   }, [checkAuth])
-  if(isCheckingAuth) return <PageLoader/>
+  if (showStartup || isCheckingAuth) return <PageLoader />;
   return (
     <>
       <Routes>
