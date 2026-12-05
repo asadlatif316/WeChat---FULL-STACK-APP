@@ -49,7 +49,7 @@ const ChatList = () => {
                 className='object-cover'
               />
               <AvatarFallback className='capitalize'>
-                {partner.name.charAt(0)}
+                {partner.name?.charAt(0)}
               </AvatarFallback>
             </Avatar>
             <div className='flex-1 min-w-0'>
