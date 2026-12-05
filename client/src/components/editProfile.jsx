@@ -1,5 +1,6 @@
 import { useAuthStore } from '@/store/useAuthStore';
-import { Button, Item, ItemContent, ItemMedia, ItemTitle } from './ui';
+import { Button } from './ui';
+import toast from 'react-hot-toast';
 import { IoArrowBack } from 'react-icons/io5';
 import { Avatar, AvatarImage, AvatarFallback } from './ui';
 import { FiCamera } from 'react-icons/fi';
@@ -41,77 +42,29 @@ const EditProfile = () => {
   };
   if (!user) return null;
   return (
-    <div>
-      <div>
-        <Item>
-          <ItemMedia
-            className='cursor-pointer'
-            onClick={() => setActiveTab('myProfile')}
-          >
-            <IoArrowBack className='w-5 h-5' />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle className='capitalize text-base'>Edit Profile</ItemTitle>
-          </ItemContent>
-        </Item>
-      </div>
-      <div className='flex justify-center p-8'>
-        <div
-          onClick={() => {
-            fileInputRef.current.click();
-          }}
-          className='relative group w-40 h-40 shrink-0 cursor-pointer'
-        >
-          <Avatar className='w-40 h-40 shrink-0'>
-            {selectedImage || user.profilePicture ? (
-              <AvatarImage
-                src={selectedImage || user.profilePicture}
-                className='object-cover'
-              />
-            ) : (
-              <AvatarFallback className='text-4xl'>
-                {user.name.charAt(0).toUpperCase()}
-              </AvatarFallback>
-            )}
+    <section className="px-3 py-5">
+      <header className="mb-6 flex items-center gap-3">
+        <button type="button" aria-label="Back to profile" onClick={() => setActiveTab('myProfile')} className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/60 hover:bg-accent"><IoArrowBack className="size-5" /></button>
+        <div><p className="text-[10px] uppercase tracking-widest text-[var(--brand-lavender)]">Your account</p><h1 className="text-xl font-bold">Edit profile</h1></div>
+      </header>
+      <div className="flex flex-col items-center rounded-2xl border border-border bg-background/40 p-6">
+        <button type="button" aria-label="Change profile picture" onClick={() => fileInputRef.current?.click()} className="relative rounded-full">
+          <Avatar className="size-28 border-4 border-card shadow-[0_0_32px_#8b5cf640]">
+            <AvatarImage src={selectedImage || user.profilePicture} className="object-cover" />
+            <AvatarFallback className="bg-accent text-3xl text-[var(--brand-lavender)]">{user.name.charAt(0).toUpperCase()}</AvatarFallback>
           </Avatar>
-
-          <div
-            className='absolute inset-0 rounded-full bg-black/40 flex items-center justify-center
-                opacity-0 group-hover:opacity-100 transition-opacity duration-300'
-          >
-            <FiCamera className='text-white text-3xl' />
-          </div>
-
-          <Input
-            type='file'
-            accept='image/*'
-            className='hidden'
-            ref={fileInputRef}
-            onChange={handleImageChange}
-          />
-        </div>
+          <span className="absolute bottom-0 right-0 flex size-9 items-center justify-center rounded-full border-2 border-card bg-primary text-primary-foreground"><FiCamera className="size-4" /></span>
+        </button>
+        <Input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleImageChange} />
+        <p className="mt-4 text-sm font-semibold">Change photo</p>
+        <p className="mt-1 text-xs text-muted-foreground">Maximum image size: 2 MB</p>
       </div>
-      <div>
-        <form className='p-5 flex flex-col gap-y-4' onSubmit={handleSubmit}>
-          <FormRow
-            label='About'
-            name='about'
-            className='p-5'
-            defaultValue={user.about}
-          />
-          <FormRow
-            label='Name'
-            name='name'
-            className='p-5'
-            defaultValue={user.name}
-          />
-          <Button size='lg' className='p-5 font-bold' disabled={isUpdating}>
-            {isUpdating ? 'Updating' : 'Save'}
-          </Button>
-        </form>
-      </div>
-    </div>
+      <form className="mt-6 flex flex-col gap-5" onSubmit={handleSubmit}>
+        <FormRow label="Name" name="name" className="h-12 rounded-xl px-4 text-base!" defaultValue={user.name} />
+        <FormRow label="About" name="about" className="h-12 rounded-xl px-4 text-base!" defaultValue={user.about} />
+        <Button type="submit" size="lg" className="mt-2 h-12 rounded-xl font-semibold" disabled={isUpdating}>{isUpdating ? 'Saving…' : 'Save changes'}</Button>
+      </form>
+    </section>
   );
 };
-
 export default EditProfile;
