@@ -38,7 +38,7 @@ const ProfileHeader = () => {
 
   return (
     <div
-      className='flex items-center space-x-4 pb-4 cursor-pointer'
+      className='flex shrink-0 items-center gap-3 px-5 py-4 border-b border-border cursor-pointer hover:bg-accent/20 transition-colors'
       onClick={() => setShowProfile(true)}
     >
       <Avatar size='lg'>
@@ -47,17 +47,17 @@ const ProfileHeader = () => {
           {person.name.charAt(0)}
         </AvatarFallback>
       </Avatar>
-      <div className=''>
-        <h3 className='capitalize font-semibold text-foreground'>
+      <div className='min-w-0 flex-1'>
+        <h3 className='capitalize font-semibold text-foreground truncate'>
           {person.name}
         </h3>
         {showHint ? (
           <p className='text-xs text-muted-foreground'>Click here for more info</p>
         ) : isTyping ? (
-          <p className='text-primary text-xs'>Typing...</p>
+          <p className='text-[var(--brand-lavender)] text-xs'>Typing...</p>
         ) : (
           <p className='text-primary text-xs'>
-            {onlineUsers.includes(person._id) ? 'online' : 'offline'}
+            {onlineUsers.includes(person._id) ? 'Online' : 'Offline'}
           </p>
         )}
       </div>

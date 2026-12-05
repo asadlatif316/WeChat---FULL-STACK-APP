@@ -67,7 +67,7 @@ const MessageInput = () => {
   };
 
   return (
-    <div className=' mt-4'>
+    <div className='shrink-0 border-t border-border bg-card px-4 py-3'>
       {imagePreview && (
         <div className='relative w-20 h-20 mb-2'>
           <img
@@ -84,13 +84,13 @@ const MessageInput = () => {
       )}
       <form onSubmit={handleSendMessage} className='relative'>
         <Input
-          className='pl-10 pr-18 py-7'
-          placeholder='Type message'
+          className='h-12 rounded-2xl bg-background/70 pl-12 pr-16 text-base'
+          placeholder='Write a message…' aria-label='Message'
           value={text}
           onChange={handleChange}
         />
         <IoIosAddCircle
-          className='absolute top-4.5 left-2 w-6 h-6 text-muted-foreground cursor-pointer'
+          className='absolute top-3 left-3 w-6 h-6 text-muted-foreground cursor-pointer'
           onClick={() => fileInputRef.current.click()}
         />
         <Input
@@ -101,8 +101,8 @@ const MessageInput = () => {
           onChange={handleImageChange}
         />
         <Button
-          disabled={!text.trim() && !imagePreview}
-          className='absolute top-2.5 right-4 flex justify-center items-center shadow-2xl h-10 w-10'
+          type='submit' aria-label='Send message' disabled={!text.trim() && !imagePreview}
+          className='absolute top-1 right-1 flex justify-center items-center rounded-xl h-10 w-10'
         >
           <IoSend className='w-6 h-6 text-primary-foreground' />
         </Button>

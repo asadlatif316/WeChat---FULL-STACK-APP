@@ -36,7 +36,7 @@ const Scroller = ({ messages, receiver }) => {
       >
         <MessageScroller>
           <MessageScrollerViewport>
-            <MessageScrollerContent className='flex flex-col gap-6 px-4 py-8'>
+            <MessageScrollerContent className='flex flex-col gap-3 px-5 py-6'>
               {messages.map((msg, i) => {
                 const isLast = i === messages.length - 1;
                 const isMe = msg.sender._id === user._id;
@@ -50,9 +50,9 @@ const Scroller = ({ messages, receiver }) => {
                   >
                     <Message
                       align={isMe ? 'end' : 'start'}
-                      className='items-center'
+                      className='items-end'
                     >
-                      <MessageAvatar>
+                      <MessageAvatar className='self-end opacity-90'>
                         <Avatar>
                           <AvatarImage src={person.profilePicture} />
                           <AvatarFallback className='uppercase'>
@@ -63,12 +63,12 @@ const Scroller = ({ messages, receiver }) => {
                       <MessageContent className='gap-0'>
                         <Bubble
                           className={cn(
-                            'px-3 py-2.5 rounded-3xl overflow-hidden',
+                            'max-w-[78%] overflow-hidden',
                             msg.image && !msg.content && 'p-0',
                           )}
-                          variant={isMe ? 'default' : 'outline'}
+                          variant={isMe ? 'default' : 'secondary'}
                         >
-                          <BubbleContent>
+                          <BubbleContent className={cn('rounded-2xl px-3.5 py-2.5', isMe ? 'rounded-br-sm' : 'rounded-bl-sm')}>
                             {msg.image && (
                               <img
                                 src={msg.image}
@@ -81,8 +81,8 @@ const Scroller = ({ messages, receiver }) => {
                                 )}
                               />
                             )}
-                            {msg.content && <p>{msg.content}</p>}
-                            <span className='block w-full text-right text-[10px]'>
+                            {msg.content && <p className='whitespace-pre-wrap break-words'>{msg.content}</p>}
+                            <span className='block w-full text-right text-[10px] opacity-75 mt-1'>
                               {msg.createdAt &&
                                 new Date(msg.createdAt).toLocaleTimeString(
                                   undefined,
@@ -117,7 +117,7 @@ const Scroller = ({ messages, receiver }) => {
                                 <p className='flex gap-x-1'>
                                   <IoCheckmarkDoneOutline
                                     className='h-4 w-4'
-                                    color='blue'
+                                    style={{ color: 'var(--brand-aqua)' }}
                                   />
                                   <span className='capitalize'>
                                     {msg.status}
