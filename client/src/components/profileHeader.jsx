@@ -2,6 +2,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useChatStore } from '@/store/useChatStore';
 import { Avatar, AvatarFallback, AvatarImage } from './ui';
 import { useEffect, useState } from 'react';
+import { IoArrowBack } from 'react-icons/io5';
 
 const ProfileHeader = () => {
   const {
@@ -38,9 +39,10 @@ const ProfileHeader = () => {
 
   return (
     <div
-      className='flex items-center space-x-4 pb-4 cursor-pointer'
-      onClick={() => setShowProfile(true)}
+      className='flex shrink-0 items-center gap-3 border-b px-3 py-3 md:px-0 md:pb-4'
     >
+      <button type='button' aria-label='Back to conversations' className='md:hidden flex size-11 shrink-0 items-center justify-center rounded-full text-foreground' onClick={() => setSelectedConversation(null)}><IoArrowBack className='size-6' /></button>
+      <button type='button' className='flex min-w-0 flex-1 items-center gap-3 text-left' onClick={() => setShowProfile(true)}>
       <Avatar size='lg'>
         <AvatarImage src={person.profilePicture} className='object-cover' />
         <AvatarFallback className='capitalize'>
@@ -52,7 +54,7 @@ const ProfileHeader = () => {
           {person.name}
         </h3>
         {showHint ? (
-          <p className='text-xs text-gray-500'>Click here for more info</p>
+          <p className='text-xs text-muted-foreground'>Click here for more info</p>
         ) : isTyping ? (
           <p className='text-primary text-xs'>Typing...</p>
         ) : (
@@ -61,6 +63,7 @@ const ProfileHeader = () => {
           </p>
         )}
       </div>
+      </button>
     </div>
   );
 };

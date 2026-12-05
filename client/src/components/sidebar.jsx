@@ -29,11 +29,11 @@ const AppSidebar = () => {
     <Sidebar
       collapsible='icon'
       variant='inset'
-      className='**:data-[slot=sidebar-inner]:bg-white **:data-[slot=sidebar-inner]:rounded **:data-[slot=sidebar-inner]:shadow bg-chat-bg'
+      className='**:data-[slot=sidebar-inner]:bg-card **:data-[slot=sidebar-inner]:rounded **:data-[slot=sidebar-inner]:shadow bg-chat-bg'
     >
       <SidebarHeader className='flex items-center justify-center mb-2 border-b'>
         <div className='h-12 w-12 bg-primary flex items-center justify-center rounded'>
-          <LuMessageSquareShare className='h-6 w-6 ' color='white' />
+          <LuMessageSquareShare className='h-6 w-6 text-primary-foreground' />
         </div>
       </SidebarHeader>
       <SidebarContent className='pt-1'>

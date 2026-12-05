@@ -207,3 +207,35 @@
     @apply font-sans;
     }
 }
+.knot-shell {
+  --background: #111412;
+  --chat-bg: #101310;
+  --foreground: #edf1e9;
+  --card: #191d18;
+  --card-foreground: #edf1e9;
+  --popover: #20251e;
+  --popover-foreground: #edf1e9;
+  --primary: #b9ef55;
+  --primary-foreground: #17210b;
+  --secondary: #252d20;
+  --secondary-foreground: #edf1e9;
+  --muted: #242923;
+  --muted-foreground: #a5afa0;
+  --accent: #303c24;
+  --accent-foreground: #edf1e9;
+  --border: #343b31;
+  --input: #343b31;
+  --ring: #b9ef55;
+  --sidebar: #191d18;
+  --sidebar-foreground: #edf1e9;
+  --sidebar-accent: #303c24;
+  --sidebar-accent-foreground: #b9ef55;
+  --sidebar-border: #343b31;
+  background: var(--chat-bg);
+  color-scheme: dark;
+}
+.knot-shell [data-slot=sidebar-inner] { background: var(--card); }
+.knot-shell [data-slot=sidebar-inset] { min-height: 0; }
+.knot-shell [data-slot=sidebar-wrapper] { min-height: 0; }
+
+.knot-shell [data-variant=outline] > [data-slot=bubble-content] { background: var(--card); color: var(--foreground); }

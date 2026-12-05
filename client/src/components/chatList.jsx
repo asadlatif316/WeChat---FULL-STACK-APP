@@ -18,7 +18,7 @@ const renderPreview = (msg) => {
   }
   return <span className='truncate'>{msg.content}</span>;
 };
-const ChatList = () => {
+const ChatList = ({ query = '' }) => {
   const { user } = useAuthStore();
 
   const {
@@ -33,14 +33,16 @@ const ChatList = () => {
   }, [getChatPartners]);
   if (isUserLoading) return <UserLoadingSkeleton />;
   if (chats.length === 0) return <NoChatFound />;
+  const filtered = chats.filter(chat => chat.participants.some(p => p._id !== user._id && p.name?.toLowerCase().includes(query.trim().toLowerCase())) || chat.latestMessage?.content?.toLowerCase().includes(query.trim().toLowerCase()));
+  if (!filtered.length) return <p className='p-4 text-center text-muted-foreground'>No matching chats</p>;
   return (
     <>
-      {chats.map((chat) => {
+      {filtered.map((chat) => {
         const partner = chat.participants.find((p) => p._id !== user._id);
         return (
           <div
             key={chat._id}
-            className={`flex items-center ${selectedConversation?._id === chat._id && 'bg-white border-r-4'} rounded-lg p-4 space-x-3 border-primary`}
+            className={`flex items-center ${selectedConversation?._id === chat._id && 'bg-accent'} cursor-pointer rounded-xl p-3 space-x-3 hover:bg-accent/50`}
             onClick={() => setSelectedConversation(chat)}
           >
             <Avatar size='lg'>
@@ -58,23 +60,23 @@ const ChatList = () => {
                   {partner.name}
                 </h4>
                 {chat.latestMessage?.createdAt && (
-                  <span className='text-gray-500 text-sm'>
+                  <span className='text-muted-foreground text-sm'>
                     {formatChatTime(chat.latestMessage.createdAt)}
                   </span>
                 )}
               </div>
               <div className='flex min-w-0 justify-between'>
                 <p
-                  className={`text-gray-500 text-sm truncate min-w-0 ${
+                  className={`text-muted-foreground text-sm truncate min-w-0 ${
                     chat.latestMessage?.sender !== user._id &&
                     chat.unread > 0 &&
-                    'font-semibold text-black'
+                    'font-semibold text-foreground'
                   }`}
                 >
                   {renderPreview(chat.latestMessage)}
                 </p>
-                {chat.latestMessage.sender !== user._id && chat.unread > 0 && (
-                  <span className='shrink-0 bg-primary px-2 py-1 text-white rounded shadow-2xl text-xs'>
+                {chat.latestMessage?.sender !== user._id && chat.unread > 0 && (
+                  <span className='shrink-0 bg-primary px-2 py-1 text-primary-foreground rounded-full text-xs'>
                     {chat.unread}
                   </span>
                 )}

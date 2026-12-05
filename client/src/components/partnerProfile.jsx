@@ -27,7 +27,7 @@ const PartnerProfile = () => {
     : selectedUser;
   if (!person) return;
   return (
-    <div className='flex-1 lg:flex-none lg:w-96 shrink-0 overflow-y-auto border-l h-full items-center pl-4'>
+    <div className='flex-1 min-w-0 lg:flex-none lg:w-80 shrink-0 overflow-y-auto bg-card h-full items-center p-4 md:rounded-xl md:border'>
       <Item>
         <ItemMedia
           onClick={() => setShowProfile(false)}
@@ -66,12 +66,12 @@ const PartnerProfile = () => {
         )}
 
         <h3 className='text-2xl'>{person.name}</h3>
-        <p className='text-gray-600'>{person.email}</p>
+        <p className='text-muted-foreground'>{person.email}</p>
         {person.about && (
           <Item>
             <ItemContent className='min-w-0'>
-              <ItemTitle className='text-base text-gray-600'>About</ItemTitle>
-              <ItemDescription className='text-base truncate text-black'>
+              <ItemTitle className='text-base text-muted-foreground'>About</ItemTitle>
+              <ItemDescription className='text-base break-words text-foreground'>
                 {person.about}
               </ItemDescription>
             </ItemContent>
