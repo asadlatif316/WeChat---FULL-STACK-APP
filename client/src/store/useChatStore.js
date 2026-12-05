@@ -18,14 +18,16 @@ export const useChatStore = create((set, get) => ({
   setShowProfile: (value) => set({ showProfile: value }),
   setActiveTab: (tab) => set({ activeTab: tab }),
   setSelectedUser: (selectedUser) => {
-    set({ selectedUser, selectedConversation: null });
+    set({ selectedUser, selectedConversation: null, showProfile: false });
   },
   setSelectedConversation: (selectedConversation) => {
     set((state) => ({
       selectedConversation,
       selectedUser: null,
+      showProfile: false,
+      ...(selectedConversation ? {} : { isTyping: false }),
       chats: state.chats.map((c) =>
-        c._id === selectedConversation._id ? { ...c, unread: 0 } : c,
+        c._id === selectedConversation?._id ? { ...c, unread: 0 } : c,
       ),
     }));
   },

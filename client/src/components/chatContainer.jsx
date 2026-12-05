@@ -39,7 +39,7 @@ const ChatContainer = () => {
     ? selectedConversation.participants.find((p) => p._id !== user?._id)
     : selectedUser;
   return (
-    <div className='flex flex-col flex-1 min-h-0 min-w-0 overflow-hidden h-full bg-card rounded-2xl border border-border'>
+    <div className='flex flex-col flex-1 min-h-0 min-w-0 overflow-hidden h-full bg-card md:rounded-2xl md:border border-border'>
       <ProfileHeader />
       <div className='flex-1 min-h-0 overflow-hidden bg-chat-bg/70'>
         {messages.length > 0 && !isMessagesLoading ? (

@@ -15,7 +15,7 @@ const NoChatFound = () => {
           Start a new chat by selecting a contact from contact tab
         </p>
       </div>
-      <Button onClick={() => setActiveTab('contacts')} size='lg'>
+      <Button onClick={() => setActiveTab('users')} size='lg'>
         find contact
       </Button>
     </div>

@@ -67,7 +67,7 @@ const MessageInput = () => {
   };
 
   return (
-    <div className='shrink-0 border-t border-border bg-card px-4 py-3'>
+    <div className='shrink-0 border-t border-border bg-card px-3 md:px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]'>
       {imagePreview && (
         <div className='relative w-20 h-20 mb-2'>
           <img
@@ -84,7 +84,7 @@ const MessageInput = () => {
       )}
       <form onSubmit={handleSendMessage} className='relative'>
         <Input
-          className='h-12 rounded-2xl bg-background/70 pl-12 pr-16 text-base'
+          className='h-12 rounded-2xl bg-background/70 pl-12 pr-16 text-base!'
           placeholder='Write a message…' aria-label='Message'
           value={text}
           onChange={handleChange}

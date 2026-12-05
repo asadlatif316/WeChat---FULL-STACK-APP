@@ -12,6 +12,8 @@ import { useChatStore } from '@/store/useChatStore';
 import { IoSearch } from 'react-icons/io5';
 import { useEffect } from 'react';
 import SidebarProviderUI from '@/components/sidebarProvider';
+import MobileNavigation from '@/components/MobileNavigation';
+import KnotBrand from '@/components/KnotBrand';
 
 const Home = () => {
   const { subscribeToMessage, unSubscribeToMessage, showProfile } =
@@ -21,16 +23,19 @@ const Home = () => {
     return () => unSubscribeToMessage();
   }, []);
   const { activeTab, selectedConversation, selectedUser } = useChatStore();
+  const hasChat = Boolean(selectedConversation || selectedUser);
+  const profileOpen = hasChat && showProfile;
   return (
     <section className='h-dvh overflow-hidden flex justify-center items-center text-card-foreground'>
       <div className='h-full bg-chat-bg w-full mx-auto overflow-hidden'>
         <div className='h-full w-full flex overflow-hidden'>
           <SidebarProviderUI>
-            <div className='h-full min-h-0 w-full flex gap-3 p-3'>
-              <div className='w-80 shrink-0 min-h-0 flex flex-col rounded-2xl border bg-card overflow-hidden'>
+            <div className='h-full min-h-0 w-full flex md:gap-3 md:p-3'>
+              <div className={`w-full md:w-72 lg:w-80 shrink-0 min-h-0 flex-col md:rounded-2xl md:border bg-card overflow-hidden ${hasChat ? 'hidden md:flex' : 'flex'}`}>
                 {activeTab !== 'myProfile' && activeTab !== 'editProfile' && (
                   <div className='px-5 pt-6 pb-4 shrink-0'>
-                    <p className='text-[10px] uppercase tracking-widest text-[var(--brand-lavender)] mb-2'>Your workspace</p>
+                    <div className='md:hidden mb-5'><KnotBrand /></div>
+                    <p className='hidden md:block text-[10px] uppercase tracking-widest text-[var(--brand-lavender)] mb-2'>Your workspace</p>
                     <h2 className='text-2xl font-bold mb-5'>
                       {activeTab === 'chats'
                         ? 'Chats'
@@ -55,9 +60,10 @@ const Home = () => {
                     activeTab === 'editProfile' && <EditProfile />
                   )}
                 </div>
+                <MobileNavigation />
               </div>
               <div
-                className={`flex-1 flex-col min-w-0 min-h-0 ${showProfile ? 'hidden lg:flex' : 'flex'}`}
+                className={`flex-1 flex-col min-w-0 min-h-0 ${profileOpen ? 'hidden xl:flex' : hasChat ? 'flex' : 'hidden md:flex'}`}
               >
                 {selectedConversation || selectedUser ? (
                   <ChatContainer />
@@ -65,7 +71,7 @@ const Home = () => {
                   <NoChatPlaceholder />
                 )}
               </div>
-              {showProfile && <PartnerProfile />}
+              {profileOpen && <PartnerProfile />}
             </div>
           </SidebarProviderUI>
         </div>

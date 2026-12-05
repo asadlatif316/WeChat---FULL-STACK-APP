@@ -2,6 +2,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useChatStore } from '@/store/useChatStore';
 import { Avatar, AvatarFallback, AvatarImage } from './ui';
 import { useEffect, useState } from 'react';
+import { IoArrowBack } from 'react-icons/io5';
 
 const ProfileHeader = () => {
   const {
@@ -38,9 +39,10 @@ const ProfileHeader = () => {
 
   return (
     <div
-      className='flex shrink-0 items-center gap-3 px-5 py-4 border-b border-border cursor-pointer hover:bg-accent/20 transition-colors'
-      onClick={() => setShowProfile(true)}
+      className='flex shrink-0 items-center gap-2 md:gap-3 px-3 md:px-5 py-3 md:py-4 border-b border-border'
     >
+      <button type='button' aria-label='Back to conversations' className='md:hidden flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-accent' onClick={() => setSelectedConversation(null)}><IoArrowBack className='size-6' /></button>
+      <button type='button' aria-label='Open contact information' className='flex min-w-0 flex-1 items-center gap-3 text-left' onClick={() => setShowProfile(true)}>
       <Avatar size='lg'>
         <AvatarImage src={person.profilePicture} className='object-cover' />
         <AvatarFallback className='capitalize'>
@@ -61,6 +63,7 @@ const ProfileHeader = () => {
           </p>
         )}
       </div>
+      </button>
     </div>
   );
 };

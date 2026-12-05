@@ -36,7 +36,7 @@ const Scroller = ({ messages, receiver }) => {
       >
         <MessageScroller>
           <MessageScrollerViewport>
-            <MessageScrollerContent className='flex flex-col gap-3 px-5 py-6'>
+            <MessageScrollerContent className='flex flex-col gap-3 px-3 py-4 md:px-5 md:py-6'>
               {messages.map((msg, i) => {
                 const isLast = i === messages.length - 1;
                 const isMe = msg.sender._id === user._id;
@@ -52,7 +52,7 @@ const Scroller = ({ messages, receiver }) => {
                       align={isMe ? 'end' : 'start'}
                       className='items-end'
                     >
-                      <MessageAvatar className='self-end opacity-90'>
+                      <MessageAvatar className='hidden md:flex self-end opacity-90'>
                         <Avatar>
                           <AvatarImage src={person.profilePicture} />
                           <AvatarFallback className='uppercase'>
@@ -63,7 +63,7 @@ const Scroller = ({ messages, receiver }) => {
                       <MessageContent className='gap-0'>
                         <Bubble
                           className={cn(
-                            'max-w-[78%] overflow-hidden',
+                            'max-w-[86%] md:max-w-[78%] overflow-hidden',
                             msg.image && !msg.content && 'p-0',
                           )}
                           variant={isMe ? 'default' : 'secondary'}
