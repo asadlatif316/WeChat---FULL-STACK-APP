@@ -5,13 +5,14 @@ const SidebarProviderUI = ({children}) => {
   return (
     <TooltipProvider>
       <SidebarProvider
-        defaultOpen={close}
+        className='h-full min-h-0! overflow-hidden'
+        defaultOpen={false}
         style={{
           '--sidebar-width-icon': '4rem',
         }}
       >
-        <AppSidebar />
-        <SidebarInset className='bg-chat-bg m-0! rounded-none!'>
+        <div className='hidden md:contents'><AppSidebar /></div>
+        <SidebarInset className='bg-chat-bg m-0! rounded-none! min-h-0 h-full overflow-hidden'>
           {children}
         </SidebarInset>
       </SidebarProvider>
