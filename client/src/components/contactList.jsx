@@ -26,7 +26,7 @@ const ContactList = () => {
         return (
           <div
             key={contact._id}
-            className={`flex items-center ${selectedUser?._id === contact._id && 'bg-white border-r-4'} cursor-pointer rounded-lg p-4 space-x-3 border-primary hover:bg-white transition-colors duration-300`}
+            className={`flex items-center ${selectedUser?._id === contact._id && 'bg-accent border-r-4'} cursor-pointer rounded-xl p-3 space-x-3 border-primary hover:bg-accent/60 transition-colors duration-300`}
             onClick={() => {
               const found = chats.find((chat) =>
                 chat.participants.some((c) => c._id === contact._id),
@@ -51,7 +51,7 @@ const ContactList = () => {
                 className={
                   onlineUsers.includes(contact._id)
                     ? 'bg-primary'
-                    : 'bg-gray-600'
+                    : 'bg-muted-foreground'
                 }
               />
             </Avatar>
@@ -60,7 +60,7 @@ const ContactList = () => {
                 {contact.name}
               </h4>
               {contact.about && (
-                <p className='text-gray-500 text-sm line-clamp-1'>
+                <p className='text-muted-foreground text-sm line-clamp-1'>
                   {contact.about}
                 </p>
               )}

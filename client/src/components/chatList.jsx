@@ -40,7 +40,7 @@ const ChatList = () => {
         return (
           <div
             key={chat._id}
-            className={`flex items-center ${selectedConversation?._id === chat._id && 'bg-white border-r-4'} rounded-lg p-4 space-x-3 border-primary`}
+            className={`flex items-center ${selectedConversation?._id === chat._id && 'bg-accent border-r-4'} rounded-xl p-3 space-x-3 border-primary`}
             onClick={() => setSelectedConversation(chat)}
           >
             <Avatar size='lg'>
@@ -58,23 +58,23 @@ const ChatList = () => {
                   {partner.name}
                 </h4>
                 {chat.latestMessage?.createdAt && (
-                  <span className='text-gray-500 text-sm'>
+                  <span className='text-muted-foreground text-sm'>
                     {formatChatTime(chat.latestMessage.createdAt)}
                   </span>
                 )}
               </div>
               <div className='flex min-w-0 justify-between'>
                 <p
-                  className={`text-gray-500 text-sm truncate min-w-0 ${
+                  className={`text-muted-foreground text-sm truncate min-w-0 ${
                     chat.latestMessage?.sender !== user._id &&
                     chat.unread > 0 &&
-                    'font-semibold text-black'
+                    'font-semibold text-foreground'
                   }`}
                 >
                   {renderPreview(chat.latestMessage)}
                 </p>
                 {chat.latestMessage.sender !== user._id && chat.unread > 0 && (
-                  <span className='shrink-0 bg-primary px-2 py-1 text-white rounded shadow-2xl text-xs'>
+                  <span className='shrink-0 bg-primary px-2 py-1 text-primary-foreground rounded shadow-2xl text-xs'>
                     {chat.unread}
                   </span>
                 )}

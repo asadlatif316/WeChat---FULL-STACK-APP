@@ -75,7 +75,7 @@ const MessageInput = () => {
             className='w-20 h-20 object-cover rounded-md border'
           />
           <Button
-            className='absolute -top-1.5 -right-1.5 bg-gray-700 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shadow'
+            className='absolute -top-1.5 -right-1.5 bg-muted text-primary-foreground rounded-full w-5 h-5 flex items-center justify-center text-xs shadow'
             onClick={() => setImagePreview(null)}
           >
             <IoMdClose />
@@ -90,7 +90,7 @@ const MessageInput = () => {
           onChange={handleChange}
         />
         <IoIosAddCircle
-          className='absolute top-4.5 left-2 w-6 h-6 text-gray-500 cursor-pointer'
+          className='absolute top-4.5 left-2 w-6 h-6 text-muted-foreground cursor-pointer'
           onClick={() => fileInputRef.current.click()}
         />
         <Input
@@ -104,7 +104,7 @@ const MessageInput = () => {
           disabled={!text.trim() && !imagePreview}
           className='absolute top-2.5 right-4 flex justify-center items-center shadow-2xl h-10 w-10'
         >
-          <IoSend className='w-6 h-6 text-white' />
+          <IoSend className='w-6 h-6 text-primary-foreground' />
         </Button>
       </form>
     </div>

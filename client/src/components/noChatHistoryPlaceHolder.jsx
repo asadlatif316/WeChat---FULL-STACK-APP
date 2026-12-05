@@ -3,9 +3,9 @@ import { Button } from './ui';
 
 const noChatHistoryPlaceHolder = ({ user }) => {
   return (
-    <div className='bg-gray-100 rounded-lg flex my-auto flex-col justify-center items-center h-full text-center p-6  space-y-2'>
+    <div className='bg-chat-bg rounded-lg flex my-auto flex-col justify-center items-center h-full text-center p-6  space-y-2'>
       <div className='bg-accent w-20 h-20 rounded-full flex items-center justify-center'>
-        <LuMessageCircle className='size-10' color='#2e7d32' />
+        <LuMessageCircle className='size-10' style={{ color: 'var(--brand-lavender)' }} />
       </div>
       <div>
         <h3 className='font-semibold text-lg text-muted-foreground mb-2'>

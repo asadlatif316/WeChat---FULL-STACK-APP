@@ -52,7 +52,7 @@ const ProfileHeader = () => {
           {person.name}
         </h3>
         {showHint ? (
-          <p className='text-xs text-gray-500'>Click here for more info</p>
+          <p className='text-xs text-muted-foreground'>Click here for more info</p>
         ) : isTyping ? (
           <p className='text-primary text-xs'>Typing...</p>
         ) : (

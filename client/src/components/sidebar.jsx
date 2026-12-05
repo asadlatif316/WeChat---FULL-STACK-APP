@@ -15,7 +15,7 @@ import {
   DropdownMenuTrigger,
   Button,
 } from './ui';
-import { LuMessageSquareShare } from 'react-icons/lu';
+import KnotBrand from './KnotBrand';
 import { navItems } from '@/utils/nav';
 import { useChatStore } from '@/store/useChatStore';
 import { MdLogout } from 'react-icons/md';
@@ -29,11 +29,11 @@ const AppSidebar = () => {
     <Sidebar
       collapsible='icon'
       variant='inset'
-      className='**:data-[slot=sidebar-inner]:bg-white **:data-[slot=sidebar-inner]:rounded **:data-[slot=sidebar-inner]:shadow bg-chat-bg'
+      className='**:data-[slot=sidebar-inner]:bg-card **:data-[slot=sidebar-inner]:rounded **:data-[slot=sidebar-inner]:shadow bg-chat-bg'
     >
       <SidebarHeader className='flex items-center justify-center mb-2 border-b'>
-        <div className='h-12 w-12 bg-primary flex items-center justify-center rounded'>
-          <LuMessageSquareShare className='h-6 w-6 ' color='white' />
+        <div className='h-12 w-12 bg-transparent flex items-center justify-center rounded'>
+          <KnotBrand compact />
         </div>
       </SidebarHeader>
       <SidebarContent className='pt-1'>

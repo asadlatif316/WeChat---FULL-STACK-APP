@@ -7,7 +7,7 @@ const NoChatFound = () => {
   return (
     <div className='flex flex-col items-center justify-center text-center py-10 space-y-2 text-muted-foreground'>
       <div className='bg-accent w-16 h-16 rounded-full flex items-center justify-center'>
-        <LuMessageCircle className='w-8 h-8' color='#2e7d32' />
+        <LuMessageCircle className='w-8 h-8' style={{ color: 'var(--brand-lavender)' }} />
       </div>
       <div>
         <h4 className='font-bold mb-1'>No chats yet</h4>
