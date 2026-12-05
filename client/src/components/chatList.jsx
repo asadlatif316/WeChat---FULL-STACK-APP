@@ -40,7 +40,7 @@ const ChatList = () => {
         return (
           <div
             key={chat._id}
-            className={`flex items-center ${selectedConversation?._id === chat._id && 'bg-accent border-r-4'} rounded-xl p-3 space-x-3 border-primary`}
+            className={`flex items-center ${selectedConversation?._id === chat._id && 'bg-primary/15 border-r-2'} rounded-xl px-3 py-3 gap-3 border-primary cursor-pointer transition-colors hover:bg-accent/50`}
             onClick={() => setSelectedConversation(chat)}
           >
             <Avatar size='lg'>
@@ -53,17 +53,17 @@ const ChatList = () => {
               </AvatarFallback>
             </Avatar>
             <div className='flex-1 min-w-0'>
-              <div className='flex items-center justify-between'>
-                <h4 className='capitalize font-semibold text-foreground'>
+              <div className='flex items-center justify-between gap-2'>
+                <h4 className='capitalize font-semibold text-sm text-foreground truncate'>
                   {partner.name}
                 </h4>
                 {chat.latestMessage?.createdAt && (
-                  <span className='text-muted-foreground text-sm'>
+                  <span className='text-muted-foreground text-[10px] shrink-0'>
                     {formatChatTime(chat.latestMessage.createdAt)}
                   </span>
                 )}
               </div>
-              <div className='flex min-w-0 justify-between'>
+              <div className='flex min-w-0 justify-between gap-2 mt-1'>
                 <p
                   className={`text-muted-foreground text-sm truncate min-w-0 ${
                     chat.latestMessage?.sender !== user._id &&
@@ -74,7 +74,7 @@ const ChatList = () => {
                   {renderPreview(chat.latestMessage)}
                 </p>
                 {chat.latestMessage.sender !== user._id && chat.unread > 0 && (
-                  <span className='shrink-0 bg-primary px-2 py-1 text-primary-foreground rounded shadow-2xl text-xs'>
+                  <span className='shrink-0 bg-primary px-2 py-1 text-primary-foreground rounded-full text-[10px]'>
                     {chat.unread}
                   </span>
                 )}

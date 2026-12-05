@@ -12,7 +12,6 @@ import { useChatStore } from '@/store/useChatStore';
 import { IoSearch } from 'react-icons/io5';
 import { useEffect } from 'react';
 import SidebarProviderUI from '@/components/sidebarProvider';
-import { useAuthStore } from '@/store/useAuthStore';
 
 const Home = () => {
   const { subscribeToMessage, unSubscribeToMessage, showProfile } =
@@ -23,15 +22,16 @@ const Home = () => {
   }, []);
   const { activeTab, selectedConversation, selectedUser } = useChatStore();
   return (
-    <section className='h-screen flex justify-center items-center text-card-foreground'>
+    <section className='h-dvh overflow-hidden flex justify-center items-center text-card-foreground'>
       <div className='h-full bg-chat-bg w-full mx-auto overflow-hidden'>
         <div className='h-full w-full flex overflow-hidden'>
           <SidebarProviderUI>
-            <div className='h-full w-full flex p-4'>
-              <div className='w-80 flex flex-col space-y-10 pr-4'>
+            <div className='h-full min-h-0 w-full flex gap-3 p-3'>
+              <div className='w-80 shrink-0 min-h-0 flex flex-col rounded-2xl border bg-card overflow-hidden'>
                 {activeTab !== 'myProfile' && activeTab !== 'editProfile' && (
-                  <div>
-                    <h2 className='text-2xl mb-3'>
+                  <div className='px-5 pt-6 pb-4 shrink-0'>
+                    <p className='text-[10px] uppercase tracking-widest text-[var(--brand-lavender)] mb-2'>Your workspace</p>
+                    <h2 className='text-2xl font-bold mb-5'>
                       {activeTab === 'chats'
                         ? 'Chats'
                         : activeTab === 'users'
@@ -39,12 +39,12 @@ const Home = () => {
                           : 'Groups'}
                     </h2>
                     <div className='relative'>
-                      <IoSearch className='absolute left-2 top-2' />
-                      <Input placeholder='search chat' className='py-4 pl-7' />
+                      <IoSearch className='absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground' />
+                      <Input placeholder='Search' aria-label='Search' className='h-11 rounded-xl pl-9 bg-background/60 text-sm' />
                     </div>
                   </div>
                 )}
-                <div className='flex-1 overflow-y-auto space-y-3'>
+                <div className='min-h-0 flex-1 overflow-y-auto space-y-1 px-2 pb-3'>
                   {activeTab === 'chats' ? (
                     <ChatList />
                   ) : activeTab === 'users' ? (
@@ -57,7 +57,7 @@ const Home = () => {
                 </div>
               </div>
               <div
-                className={`flex-1 flex-col min-w-0 backdrop-blur-sm ${showProfile ? 'hidden lg:flex' : 'flex'}`}
+                className={`flex-1 flex-col min-w-0 min-h-0 ${showProfile ? 'hidden lg:flex' : 'flex'}`}
               >
                 {selectedConversation || selectedUser ? (
                   <ChatContainer />

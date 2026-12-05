@@ -13,12 +13,10 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  Button,
 } from './ui';
 import KnotBrand from './KnotBrand';
 import { navItems } from '@/utils/nav';
 import { useChatStore } from '@/store/useChatStore';
-import { MdLogout } from 'react-icons/md';
 import { CgProfile } from 'react-icons/cg';
 import { useAuthStore } from '@/store/useAuthStore';
 
@@ -28,22 +26,22 @@ const AppSidebar = () => {
   return (
     <Sidebar
       collapsible='icon'
-      variant='inset'
-      className='**:data-[slot=sidebar-inner]:bg-card **:data-[slot=sidebar-inner]:rounded **:data-[slot=sidebar-inner]:shadow bg-chat-bg'
+      variant='sidebar'
+      className='bg-sidebar border-sidebar-border'
     >
-      <SidebarHeader className='flex items-center justify-center mb-2 border-b'>
+      <SidebarHeader className='flex items-center justify-center py-5 mb-4'>
         <div className='h-12 w-12 bg-transparent flex items-center justify-center rounded'>
           <KnotBrand compact />
         </div>
       </SidebarHeader>
       <SidebarContent className='pt-1'>
-        <SidebarMenu className='items-center space-y-3'>
+        <SidebarMenu className='items-center gap-3'>
           {navItems.map((item) => (
-            <SidebarMenuItem key={item.id} className='h-full'>
+            <SidebarMenuItem key={item.id} className='flex justify-center'>
               <SidebarMenuButton
                 isActive={activeTab === item.id}
                 tooltip={item.tooltip}
-                className='group-data-[collapsible=icon]:size-12! [&_svg]:size-6! justify-center items-center'
+                className='group-data-[collapsible=icon]:size-12! [&_svg]:size-5! justify-center items-center rounded-2xl text-muted-foreground hover:text-foreground data-[active=true]:bg-primary/20 data-[active=true]:text-[var(--brand-lavender)]'
                 onClick={() => setActiveTab(item.id)}
               >
                 {item.icon}
@@ -52,7 +50,7 @@ const AppSidebar = () => {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter className='items-center border-t shadow'>
+      <SidebarFooter className='items-center border-t border-sidebar-border py-4'>
         <DropdownMenu>
           <DropdownMenuTrigger className='cursor-pointer'>
             <Avatar size='lg'>
@@ -68,7 +66,7 @@ const AppSidebar = () => {
               )}
             </Avatar>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className='w-25 min-w-0 items-center'>
+          <DropdownMenuContent className='w-40 items-center'>
             <DropdownMenuItem
               onClick={() => setActiveTab('myProfile')}
               className=' cursor-pointer'
