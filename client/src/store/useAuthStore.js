@@ -65,7 +65,7 @@ export const useAuthStore = create((set, get) => ({
     useChatStore.getState().resetChat();
     try {
       const res = await customFetch.post('/auth/login', data);
-      set({ user: res.data });
+      set({ user: res.data.user });
       toast.success('logged in successfully');
       get().socketConnection();
     } catch (error) {
