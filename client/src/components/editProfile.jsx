@@ -42,7 +42,7 @@ const EditProfile = () => {
   };
   if (!user) return null;
   return (
-    <section className="px-3 py-5">
+    <section className="knot-enter px-3 py-5">
       <header className="mb-6 flex items-center gap-3">
         <button type="button" aria-label="Back to profile" onClick={() => setActiveTab('myProfile')} className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/60 hover:bg-accent"><IoArrowBack className="size-5" /></button>
         <div><p className="text-[10px] uppercase tracking-widest text-[var(--brand-lavender)]">Your account</p><h1 className="text-xl font-bold">Edit profile</h1></div>

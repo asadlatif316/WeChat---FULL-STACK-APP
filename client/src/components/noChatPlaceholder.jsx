@@ -1,7 +1,7 @@
 import Knotty from './Knotty';
 const NoChatPlaceholder = () => {
   return (
-    <div className='bg-card rounded-2xl border flex flex-col justify-center items-center h-full text-center p-6 gap-3'>
+    <div className='knot-enter bg-card rounded-2xl border flex flex-col justify-center items-center h-full text-center p-6 gap-3'>
       <Knotty floating className='w-56 max-w-full' />
       <div>
         <h3 className='font-semibold text-xl text-foreground mb-2'>

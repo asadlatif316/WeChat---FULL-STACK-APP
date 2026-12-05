@@ -9,7 +9,7 @@ const MyProfile = () => {
   const { setActiveTab } = useChatStore();
   const items = getProfileItems({ user, setActiveTab, logout });
   return (
-    <section className="px-3 py-5">
+    <section className="knot-enter px-3 py-5">
       <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-[var(--brand-lavender)]">Your account</p>
       <h1 className="mb-5 text-2xl font-bold">My profile</h1>
       <ProfileIdentity person={user} />

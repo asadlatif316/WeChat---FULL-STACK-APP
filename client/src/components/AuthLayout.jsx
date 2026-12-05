@@ -4,7 +4,7 @@ import Knotty from './Knotty';
 export default function AuthLayout({ children, title, subtitle }) {
   return (
     <section className="authBg min-h-dvh flex items-center justify-center p-4 sm:p-8 text-foreground">
-      <div className="grid w-full max-w-6xl overflow-hidden rounded-3xl border border-border bg-card/95 shadow-2xl lg:grid-cols-2">
+      <div className="knot-enter grid w-full max-w-6xl overflow-hidden rounded-3xl border border-border bg-card/95 shadow-2xl lg:grid-cols-2">
         <div className="flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 lg:py-16">
           <div className="mx-auto w-full max-w-sm">
             <KnotBrand />

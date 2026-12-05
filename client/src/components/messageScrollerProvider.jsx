@@ -64,6 +64,7 @@ const Scroller = ({ messages, receiver }) => {
                         <Bubble
                           className={cn(
                             'max-w-[86%] md:max-w-[78%] overflow-hidden',
+                            isLast && 'knot-message-enter',
                             msg.image && !msg.content && 'p-0',
                           )}
                           variant={isMe ? 'default' : 'secondary'}
