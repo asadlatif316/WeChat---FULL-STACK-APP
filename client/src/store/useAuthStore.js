@@ -50,7 +50,7 @@ export const useAuthStore = create((set, get) => ({
     set({ isSigningUp: true });
     try {
       const res = await customFetch.post('/auth/register', data);
-      set({ user: res.data });
+      set({ user: res.data.user });
       toast.success('Account created successfully');
       get().socketConnection();
     } catch (error) {
@@ -65,7 +65,7 @@ export const useAuthStore = create((set, get) => ({
     useChatStore.getState().resetChat();
     try {
       const res = await customFetch.post('/auth/login', data);
-      set({ user: res.data.user });
+      set({ user: res.data });
       toast.success('logged in successfully');
       get().socketConnection();
     } catch (error) {
